@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thornbanner Tactics — a turn-based tactics game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #10161f;
+    color: #e8eef4;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+    background:
+      radial-gradient(1100px 520px at 50% -10%, #24364a 0%, #10161f 62%);
+  }
+  #frame {
+    width: min(1280px, 98vw);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px #33475e;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #17202b;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  canvas:focus {
+    outline: 2px solid #e9b949;
+    outline-offset: -2px;
+  }
+  #hint {
+    font-size: 13px;
+    color: #9db4c8;
+    text-align: center;
+    max-width: 1280px;
+    line-height: 1.45;
+  }
+  #hint b { color: #e9b949; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="game" width="1280" height="800" tabindex="0"
+    aria-label="Thornbanner Tactics game board"></canvas>
+</div>
+<div id="hint">
+  <b>Thornbanner Tactics</b> — click a blue tile to move, click a red-ringed foe to preview
+  damage, then confirm. Keys: <b>arrows/WASD</b> cursor, <b>Enter</b> confirm,
+  <b>1</b> attack, <b>2</b> ability, <b>E</b> wait, <b>Tab</b> inspect, <b>H</b> help,
+  <b>M</b> mute, <b>R</b> restart.
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
